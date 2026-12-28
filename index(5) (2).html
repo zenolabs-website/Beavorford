@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BeavorFord — Engineering, Procurement and Construction.">
+  <title>BeavorFord | Engineering • Procurement • Construction</title>
+  <style>
+    :root{
+      --navy:#061326;--navy2:#0b1d35;--navy3:#122b49;
+      --gold:#806027;--gold2:#a88643;--cream:#f3f1eb;
+      --ink:#142033;--muted:#aeb8c6;--white:#fff;
+      --line:rgba(255,255,255,.12);--max:1180px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,Arial,Helvetica,sans-serif;background:var(--navy);color:var(--white);line-height:1.55}
+    a{color:inherit;text-decoration:none}
+    img{display:block;width:100%;height:100%;object-fit:cover}
+    .container{width:min(var(--max),calc(100% - 44px));margin:auto}
+    .topline{height:4px;background:linear-gradient(90deg,var(--gold),#c3a66c,var(--gold))}
+    header{position:sticky;top:0;z-index:20;background:rgba(6,19,38,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:2.5px;font-size:20px}
+    .brand-mark{width:35px;height:35px;border:1px solid var(--gold2);display:grid;place-items:center;color:#d4b878;font-family:Georgia,serif;font-size:19px}
+    .brand small{display:block;font-size:8px;letter-spacing:3px;color:#b6bfcb;font-weight:500;margin-top:-3px}
+    .navlinks{display:flex;align-items:center;gap:27px;color:#d5dbe3;font-size:12px;letter-spacing:.7px}
+    .navlinks a:hover{color:#d1b16b}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:#fff;padding:12px 18px;font-size:11px;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--gold);transition:.25s}
+    .nav-cta:hover,.btn:hover{background:#a17c37;transform:translateY(-2px)}
+    .menu{display:none;background:none;border:1px solid var(--line);color:#fff;padding:8px 11px;font-size:20px}
+    .hero{min-height:660px;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;background:var(--navy2)}
+    .hero-copy{padding:105px max(35px,calc((100vw - var(--max))/2)) 95px max(35px,calc((100vw - var(--max))/2));padding-right:55px;display:flex;flex-direction:column;justify-content:center}
+    .eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#c3a66c;font-weight:700;display:flex;align-items:center;gap:12px}
+    .eyebrow:before{content:"";width:34px;height:1px;background:var(--gold2)}
+    h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(42px,5vw,68px);line-height:1.05;font-weight:500;letter-spacing:-1.5px;margin:25px 0 22px}
+    h1 em{color:#c4a568;font-style:normal}
+    .hero-copy p{max-width:470px;color:#c0c9d5;font-size:15px;line-height:1.8}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:34px}
+    .btn-outline{background:transparent;border:1px solid rgba(255,255,255,.38)}
+    .btn-outline:hover{background:#fff;color:var(--navy)}
+    .hero-visual{min-height:660px;position:relative;overflow:hidden}
+    .hero-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,29,53,.25),transparent 35%),linear-gradient(0deg,rgba(6,19,38,.22),transparent 45%)}
+    .hero-visual img{object-position:center}
+    .hero-tag{position:absolute;z-index:2;bottom:30px;right:30px;background:rgba(6,19,38,.88);border-left:3px solid var(--gold2);padding:17px 22px;min-width:210px}
+    .hero-tag strong{font-family:Georgia,serif;font-size:22px;font-weight:500;display:block}
+    .hero-tag span{font-size:9px;letter-spacing:2px;color:#c5ad7b;text-transform:uppercase}
+    .trustbar{background:#0e223c;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .trust-grid{display:grid;grid-template-columns:repeat(3,1fr);padding:22px 0}
+    .trust-item{text-align:center;border-right:1px solid var(--line);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#d7dce3}
+    .trust-item:last-child{border:0}
+    .trust-item b{color:#c5a465;margin-right:8px}
+    section{padding:100px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px}
+    .kicker{color:#b79758;text-transform:uppercase;font-size:10px;letter-spacing:3px;font-weight:700;margin-bottom:12px}
+    h2{font:500 clamp(32px,4vw,46px)/1.12 Georgia,'Times New Roman',serif;letter-spacing:-.7px}
+    .section-intro{max-width:390px;color:#aeb9c8;font-size:13px;line-height:1.8}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+    .about-photo{height:470px;position:relative}
+    .about-photo:after{content:"";position:absolute;inset:16px -16px -16px 16px;border:1px solid var(--gold);z-index:0}
+    .about-photo img{position:relative;z-index:1}
+    .about-copy p{color:#b6c0cd;font-size:14px;line-height:1.9;margin:20px 0 27px;max-width:490px}
+    .mini-values{display:flex;gap:22px;flex-wrap:wrap}
+    .mini-values span{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#e2d3b0;border-bottom:1px solid var(--gold);padding-bottom:7px}
+    .services{background:#f1f0eb;color:var(--ink)}
+    .services .section-intro{color:#5f6976}
+    .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#d8d5cd;border:1px solid #d8d5cd}
+    .service{background:#f8f7f3;padding:30px 27px;min-height:190px;transition:.25s}
+    .service:hover{background:#fff;transform:translateY(-4px);box-shadow:0 12px 30px #14203312}
+    .service-num{font:italic 20px Georgia;color:var(--gold);margin-bottom:23px}
+    .service h3{font:500 21px Georgia;margin-bottom:10px}
+    .service p{font-size:12px;color:#65707d;line-height:1.7}
+    .projects{background:#0a1b31}
+    .project-grid{display:grid;grid-template-columns:1.25fr .75fr;grid-template-rows:250px 250px;gap:16px}
+    .project{position:relative;overflow:hidden;background:#142b47}
+    .project:first-child{grid-row:span 2}
+    .project img{transition:transform .7s}
+    .project:hover img{transform:scale(1.045)}
+    .project:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgba(3,12,25,.9))}
+    .project-caption{position:absolute;z-index:2;bottom:20px;left:22px;right:20px}
+    .project-caption small{color:#d1b16b;text-transform:uppercase;letter-spacing:2px;font-size:9px}
+    .project-caption h3{font:500 23px Georgia;margin-top:5px}
+    .project-caption p{font-size:10px;color:#c3ccd7;margin-top:3px}
+    .leadership{display:grid;grid-template-columns:.8fr 1.2fr;gap:65px;align-items:center}
+    .leader-image{height:390px;overflow:hidden}
+    .leader-image img{object-position:center}
+    .leader-label{display:inline-block;color:#d1b16b;border:1px solid #6c552e;padding:6px 10px;font-size:9px;letter-spacing:2px;text-transform:uppercase;margin:15px 0}
+    .leadership p{color:#b5bfcc;font-size:13px;line-height:1.85;margin:12px 0 20px}
+    .qualifications{display:flex;flex-wrap:wrap;gap:8px}
+    .qualifications span{border:1px solid var(--line);padding:8px 10px;color:#d8dee6;font-size:10px}
+    .values{background:#0e223c}
+    .value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:35px;margin-top:40px}
+    .value{border-top:1px solid #816735;padding-top:20px}
+    .value span{font:italic 28px Georgia;color:#c4a568}
+    .value h3{font:500 24px Georgia;margin:14px 0 7px}
+    .value p{font-size:12px;color:#aeb9c8}
+    .contact{background:#f1f0eb;color:var(--ink)}
+    .contact .section-intro{color:#64707d}
+    .contact-panel{display:grid;grid-template-columns:1fr 1fr;background:#fff;margin-top:35px}
+    .contact-image{min-height:340px}
+    .contact-details{padding:45px}
+    .contact-row{padding:15px 0;border-bottom:1px solid #e5e3de}
+    .contact-row small{display:block;color:#8b713d;font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px}
+    .contact-row strong{font-size:14px;font-weight:600}
+    footer{background:#040e1c;padding:32px 0;color:#9ba8b8}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    footer .brand{color:#fff;font-size:16px}
+    footer p{font-size:10px}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:none}
+    @media(max-width:850px){
+      .navlinks{display:none;position:absolute;top:78px;left:0;right:0;background:#071426;padding:22px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
+      .navlinks.open{display:flex}.menu{display:block}.nav-cta{display:none}
+      .hero{grid-template-columns:1fr}.hero-copy{padding:75px 30px}.hero-visual{min-height:420px;order:-1}
+      .about-grid,.leadership{grid-template-columns:1fr;gap:40px}.about-photo{height:350px;margin-right:15px}
+      .service-grid{grid-template-columns:repeat(2,1fr)}
+      .section-head{align-items:flex-start;flex-direction:column}
+      .contact-panel{grid-template-columns:1fr}.contact-image{min-height:260px}
+    }
+    @media(max-width:560px){
+      .container{width:calc(100% - 34px)}.nav{height:68px}.navlinks{top:68px}
+      .brand{font-size:17px}.hero-copy{padding:58px 22px}.hero-visual{min-height:300px}
+      h1{font-size:43px}.trust-grid{padding:15px 0}.trust-item{font-size:8px;letter-spacing:1px}
+      section{padding:70px 0}.service-grid{grid-template-columns:1fr}.service{min-height:150px}
+      .project-grid{display:flex;flex-direction:column}.project{height:260px}.project:first-child{height:310px}
+      .leader-image{height:310px}.value-grid{grid-template-columns:1fr;gap:25px}
+      .contact-details{padding:28px 22px}.footer-inner{align-items:flex-start;flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home"><span class="brand-mark">B</span><span>BEAVORFORD<small>ENGINEERING • PROCUREMENT • CONSTRUCTION</small></span></a>
+      <nav class="navlinks" id="navlinks">
+        <a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#services">SERVICES</a><a href="#projects">PROJECTS</a><a href="#leadership">LEADERSHIP</a>
+      </nav>
+      <a class="nav-cta" href="#contact">CONTACT US</a>
+      <button class="menu" id="menu" aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home" style="padding:0">
+      <div class="hero-copy">
+        <div class="eyebrow">Engineering • Procurement • Construction</div>
+        <h1>Building with <em>purpose.</em><br>Delivering with precision.</h1>
+        <p>Practical engineering expertise. Disciplined project delivery. Infrastructure built around quality, safety and performance.</p>
+        <div class="hero-actions"><a class="btn" href="#services">Explore our services</a><a class="btn btn-outline" href="#projects">View projects</a></div>
+      </div>
+      <div class="hero-visual"><img src="assets/highway-interchange.png" alt="Highway interchange infrastructure project"><div class="hero-tag"><strong>Built on expertise.</strong><span>Focused on delivery.</span></div></div>
+    </section>
+
+    <div class="trustbar"><div class="container trust-grid"><div class="trust-item"><b>01</b> Integrity</div><div class="trust-item"><b>02</b> Safety</div><div class="trust-item"><b>03</b> Excellence</div></div></div>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-photo reveal"><img src="assets/roadworks.png" alt="BeavorFord building photograph"></div>
+        <div class="about-copy reveal"><div class="kicker">Who we are</div><h2>Engineering insight.<br>Confident delivery.</h2><p>BeavorFord provides support across the project lifecycle — from planning and development to procurement, construction and operations. We help clients navigate complex infrastructure challenges with practical, disciplined execution.</p><div class="mini-values"><span>Project-led</span><span>Safety-focused</span><span>Value-driven</span></div></div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head"><div><div class="kicker">What we do</div><h2>Our service offerings</h2></div><p class="section-intro">Integrated expertise to help projects move from strategy to successful delivery.</p></div>
+        <div class="service-grid">
+          <article class="service"><div class="service-num">01 /</div><h3>Engineering &amp; Construction</h3><p>Integrated engineering expertise and construction delivery.</p></article>
+          <article class="service"><div class="service-num">02 /</div><h3>Project &amp; Program Management</h3><p>Project planning, practical KPIs and disciplined execution.</p></article>
+          <article class="service"><div class="service-num">03 /</div><h3>Procurement Strategy</h3><p>Supplier evaluation, contracting strategy and procurement support.</p></article>
+          <article class="service"><div class="service-num">04 /</div><h3>Risk Management</h3><p>Risk assessment, allocation and ongoing mitigation.</p></article>
+          <article class="service"><div class="service-num">05 /</div><h3>Construction Supervision</h3><p>Delivery interface management and independent quality verification.</p></article>
+          <article class="service"><div class="service-num">06 /</div><h3>Value Engineering</h3><p>Constructability reviews and opportunities for cost savings.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" id="projects">
+      <div class="container">
+        <div class="section-head"><div><div class="kicker">Selected experience</div><h2>Infrastructure in focus</h2></div><p class="section-intro">A selection of the highway, bridge and infrastructure work featured in BeavorFord's company profile.</p></div>
+        <div class="project-grid">
+          <article class="project"><img src="assets/highway-interchange.png" alt="Highway interchange"><div class="project-caption"><small>Highway infrastructure</small><h3>Highway &amp; Interchange Works</h3><p>Planning • Delivery • Infrastructure</p></div></article>
+          <article class="project"><img src="assets/bridge-lift.png" alt="Bridge construction"><div class="project-caption"><small>Bridge construction</small><h3>Bridge Installation</h3><p>Construction • Supervision</p></div></article>
+          <article class="project"><img src="assets/bridge-transport.png" alt="Bridge transport operation"><div class="project-caption"><small>Specialist construction</small><h3>Bridge Transport &amp; Placement</h3><p>Complex delivery interfaces</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="leadership">
+      <div class="container leadership">
+        <div class="leader-image reveal"><img src="assets/chris-blankson.jpg" alt="Bridge infrastructure photograph"></div>
+        <div class="reveal"><div class="kicker">Leadership</div><h2>Experience that<br>moves projects forward.</h2><div class="leader-label">Chris Blankson · Managing Director</div><p>Chris Blankson brings over 24 years of experience delivering complex multidisciplinary highway and road projects, with expertise in project management, construction supervision, stakeholder management and technical leadership.</p><div class="qualifications"><span>BSc Civil Engineering · KNUST</span><span>MSc · Imperial College</span><span>Professional Engineer (P.Eng.)</span><span>Chartered Engineer (C.Eng.)</span></div></div>
+      </div>
+    </section>
+
+    <section class="values">
+      <div class="container"><div class="kicker">Our principles</div><h2>What guides our work.</h2><div class="value-grid">
+        <article class="value"><span>01</span><h3>Integrity</h3><p>Honesty, accountability and transparency.</p></article>
+        <article class="value"><span>02</span><h3>Safety</h3><p>Safety-minded decisions at every stage.</p></article>
+        <article class="value"><span>03</span><h3>Excellence</h3><p>Quality, consistency and disciplined delivery.</p></article>
+      </div></div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="kicker">Get in touch</div><h2>Let's discuss your next project.</h2>
+        <div class="contact-panel">
+          <div class="contact-image"><img src="assets/roadworks.png" alt="Road construction works"></div>
+          <div class="contact-details">
+            <div class="contact-row"><small>Address</small><strong>1 Chestnut St. GA-561-9000, Accra, Ghana</strong></div>
+            <div class="contact-row"><small>Telephone</small><strong><a href="tel:+233592456901">+233 592 456 901</a></strong></div>
+            <div class="contact-row"><small>Email</small><strong><a href="mailto:info@beavorfordgh.com">info@beavorfordgh.com</a></strong></div>
+            <div class="contact-row"><small>Business enquiries</small><strong>Contact BeavorFord to discuss your project requirements.</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><a class="brand" href="#home"><span class="brand-mark">B</span><span>BEAVORFORD<small>ENGINEERING • PROCUREMENT • CONSTRUCTION</small></span></a><p>© 2026 BeavorFord. All rights reserved.</p><p>Integrity · Safety · Excellence</p></div></footer>
+  <script>
+    const menu=document.getElementById('menu'), links=document.getElementById('navlinks');
+    menu.addEventListener('click',()=>links.classList.toggle('open'));
+    links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>
